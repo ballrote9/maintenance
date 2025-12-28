@@ -1,0 +1,33 @@
+{% extends 'equipment/base.html' %}
+
+{% block title %}Типы технических работ{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Типы технических работ</h1>
+
+{% if maintenance_types %}
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Краткое обозначение</th>
+                <th>Полное название</th>
+                <th>Периодичность</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for maintenance_type in maintenance_types %}
+            <tr>
+                <td><strong>{{ maintenance_type.code }}</strong></td>
+                <td>{{ maintenance_type.get_code_display }}</td>
+                <td>{{ maintenance_type.interval_months }} мес.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p>Типы работ не найдены.</p>
+{% endif %}
+{% endblock %}
+

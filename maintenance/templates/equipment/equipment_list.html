@@ -1,0 +1,31 @@
+{% extends 'equipment/base.html' %}
+
+{% block title %}Список оборудования{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Оборудование</h1>
+
+{% if object_list %}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Название</th>
+            <th>Инвентарный номер</th>
+            <th>Дата ввода в эксплуатацию</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for equipment in object_list %}
+        <tr>
+            <td>{{ equipment.name }}</td>
+            <td>{{ equipment.inventory_number }}</td>
+            <td>{{ equipment.commissioning_date|date:"d.m.Y" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>Оборудование не найдено.</p>
+{% endif %}
+{% endblock %}
+
